@@ -1,0 +1,85 @@
+/* Estilos do Banco Konoha. Cores e botões vêm de tema.css. */
+#root { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); }
+.topo-conteudo, main, footer { width: min(100% - 32px, 1240px); margin-inline: auto; }
+.topo { background: var(--grafite); color: #f2f3f5; }
+.topo-conteudo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; min-height: 64px; padding: 10px 0; }
+.marca { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; }
+.demo { color: #a0a3ad; font-size: 0.9375rem; }
+main { padding: 40px 0 64px; }
+footer { padding: 24px 0; border-top: 1px solid var(--borda); }
+
+.caixa { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; align-items: start; }
+
+/* Lista de contas */
+.titulo-contas { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.titulo-contas h2 { font-size: 1.25rem; }
+.lista-contas li { border-top: 1px solid var(--borda); }
+.lista-contas button {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; width: 100%; padding: 14px 0 14px 14px;
+  background: none; border: 0; border-left: 4px solid transparent; text-align: left;
+}
+.lista-contas button:hover strong { text-decoration: underline; }
+.lista-contas [aria-pressed='true'] { border-left-color: var(--laranja); }
+.lista-contas [aria-pressed='true'] strong { font-weight: 800; }
+.lista-contas strong { font-weight: 600; }
+.lista-contas small { color: var(--texto-mudo); grid-column: 1 / -1; }
+
+/* Caderneta aberta: duas folhas com a dobra no meio */
+.caderneta {
+  display: grid; grid-template-columns: minmax(300px, 5fr) 8fr; min-height: 560px;
+  background: var(--superficie); border-radius: 6px 14px 14px 6px;
+  border: 8px solid var(--grafite); box-shadow: 0 20px 40px -28px rgb(20 21 25 / 60%);
+}
+.folha { padding: 32px; min-width: 0; }
+.folha-conta { border-right: 1px solid var(--borda); background: linear-gradient(to left, #e3e5e9, transparent 28px); }
+.folha-extrato { background: linear-gradient(to right, #e3e5e9, transparent 28px); }
+.folha h1 { font-size: 1.5rem; font-weight: 800; }
+.folha h1 + p, .limite { color: var(--texto-mudo); }
+.saldo { margin-top: 28px; font-size: clamp(2rem, 3.4vw, 2.75rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
+.negativo { color: var(--erro); }
+.limite { margin-top: 6px; font-size: 0.9375rem; }
+
+.operacao { display: grid; gap: 16px; margin-top: 32px; }
+.escolha { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; margin: 0; border: 1px solid var(--borda-campo); border-radius: 10px; overflow: hidden; }
+.escolha label { position: relative; cursor: pointer; }
+.escolha input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.escolha span { display: grid; place-items: center; min-height: 44px; font-size: 0.9375rem; font-weight: 600; }
+.escolha label + label span { border-left: 1px solid var(--borda-campo); }
+.escolha input:checked + span { background: var(--grafite); color: #f2f3f5; }
+.escolha input:focus-visible + span { outline: 3px solid var(--laranja); outline-offset: -4px; }
+
+.folha-extrato h2 { font-size: 1.25rem; margin-bottom: 12px; }
+.extrato { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.extrato th { text-align: left; font-size: 0.875rem; color: var(--texto-mudo); font-weight: 600; }
+.extrato th, .extrato td { padding: 11px 0; border-bottom: 1px solid var(--borda); vertical-align: top; }
+.extrato td:nth-child(2) { padding-inline: 16px; }
+.extrato th:nth-child(2) { padding-left: 16px; }
+.extrato :is(th, td):nth-child(n + 3) { text-align: right; white-space: nowrap; padding-left: 16px; }
+.extrato td:first-child { white-space: nowrap; color: var(--texto-mudo); }
+.entrada { color: var(--sucesso); font-weight: 600; }
+.saida { color: var(--erro); font-weight: 600; }
+.extrato-vazio { color: var(--texto-mudo); }
+
+dialog { width: min(100% - 32px, 440px); padding: 28px; border: 0; border-radius: 16px; color: var(--texto); background: var(--superficie); margin: auto; }
+dialog::backdrop { background: rgb(20 21 25 / 65%); }
+dialog form { display: grid; gap: 20px; }
+.acoes { display: flex; justify-content: flex-end; gap: 12px; }
+
+@media (max-width: 1080px) {
+  .caixa { grid-template-columns: minmax(0, 1fr); }
+  .lista-contas { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+  .lista-contas li { flex: 0 0 250px; border: 1px solid var(--borda); }
+  .lista-contas button { height: 100%; padding-right: 14px; }
+}
+@media (max-width: 760px) {
+  main { padding-top: 24px; }
+  .caderneta { grid-template-columns: minmax(0, 1fr); border-width: 5px; }
+  .folha { padding: 24px 18px; background: none; }
+  .folha-conta { border-right: 0; border-bottom: 1px solid var(--borda); }
+  /* No celular a data vai para cima do lançamento e o saldo para baixo do valor */
+  .extrato thead { display: none; }
+  .extrato tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--borda); }
+  .extrato td { padding: 0 !important; border: 0; }
+  .extrato td:nth-child(1) { order: 3; font-size: 0.875rem; }
+  .extrato td:nth-child(4) { order: 4; font-size: 0.875rem; color: var(--texto-mudo); }
+}
