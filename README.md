@@ -2,6 +2,10 @@
 
 Banco fictício com conta corrente e poupança. A tela imita uma caderneta aberta: a conta de um lado, o extrato do outro.
 
+**[Abrir o banco](https://lucas-banco-konoha.onrender.com)** · [Documentação da API](https://lucas-banco-konoha.onrender.com/api/docs)
+
+A hospedagem é gratuita: a primeira abertura pode levar cerca de 1 minuto. Os dados voltam ao exemplo inicial quando o projeto reinicia.
+
 Projeto de estudo de orientação a objetos. `Conta` é uma interface, `ContaBancaria` é a classe abstrata e cada tipo de conta aplica as próprias regras. É uma demonstração: não tem login e não movimenta dinheiro real.
 
 ![Conta e extrato](docs/caderneta.png)
